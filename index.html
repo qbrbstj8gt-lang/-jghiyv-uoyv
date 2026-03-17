@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Deployment Surprise</title>
+    <style>
+        :root {
+            --camo-green: #4b5320;
+            --soft-tan: #f5f5dc;
+            --heart-red: #e63946;
+            --army-gold: #d4af37;
+        }
+
+        body {
+            background-image: url(https://i.postimg.cc/hGzwMJQy/pngtree-military-texture-camouflage-background-image-588509.jpg);
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .card {
+            background: var(--soft-tan);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 380px;
+            border: 4px dashed var(--camo-green);
+            position: relative;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            transform: rotate(-3deg);
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: auto;
+            border: 1px solid #eee;
+        }
+
+        .heart {
+            color: var(--heart-red);
+            font-size: 50px;
+            margin: 10px 0;
+            display: inline-block;
+            animation: beat 1s infinite alternate;
+        }
+
+        h2 {
+            color: var(--camo-green);
+            margin-bottom: 5px;
+        }
+
+        #mission-text {
+            font-size: 0.8rem;
+            color: #666;
+            visibility: hidden;
+            transition: 0.5s;
+            margin: 10px 0;
+        }
+
+        @keyframes beat {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.2);
+            }
+        }
+
+        /* Товчлуурыг эхний ээлжинд нуух */
+        .btn {
+            background-color: var(--camo-green);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: inherit;
+            letter-spacing: 1px;
+            transition: background 0.3s, opacity 0.5s ease;
+            display: none;
+            /* Нуух */
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        /* Гарч ирэх үеийн эффект */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn.visible {
+            display: block;
+            animation: fadeIn 0.8s forwards;
+        }
+
+        .btn:hover {
+            background-color: #353b16;
+        }
+
+        #secret-briefing {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.8s ease-out;
+            background: #fff;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        .message-content {
+            padding: 20px;
+            font-style: italic;
+            color: #333;
+            line-height: 1.5;
+            border-left: 4px solid var(--army-gold);
+        }
+
+        .stamp {
+            color: var(--heart-red);
+            border: 3px solid var(--heart-red);
+            display: inline-block;
+            padding: 5px;
+            text-transform: uppercase;
+            font-weight: bold;
+            transform: rotate(-15deg);
+            margin-top: 10px;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        #hero-input {
+            background: rgba(75, 83, 32, 0.1);
+            outline: none;
+            padding: 5px;
+            width: 120px;
+            border: 2px solid var(--camo-green);
+            border-radius: 5px;
+            font-family: inherit;
+            text-align: center;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <div class="polaroid">
+            <img src="https://i.postimg.cc/vmfhc5Vv/Screenshot-2026-03-17-221350.png" alt="Special Memory">
+            <p style="margin-top:10px; font-weight: bold;">"Hero mode: ON 🛡️"</p>
+        </div>
+
+        <div class="heart">❤</div>
+
+        <h2>
+            OBJECTIVE:
+            <input type="text" id="hero-input" placeholder="Enter code...">
+        </h2>
+
+        <p id="mission-text">
+            "Танд баяр хүргэх тушаал өгөгдлөө. Гүйцэтгэ!"
+        </p>
+
+        <button id="decrypt-btn" class="btn" onclick="openBriefing()">DECRYPT MESSAGE</button>
+
+        <div id="secret-briefing">
+            <div class="message-content">
+                "HAPPY MILITARY DAY! ⚔️🛡️"<br><br>
+
+                Эх орныхоо манаанд ч, амьдралын манаанд ч бат зогсдог бүх эрчүүддээ баярын мэнд! Та нар байгаа учраас
+                дэлхий ертөнц илүү амар амгалан, илүү хүчирхэг байдаг. Хүндэтгэн ёслоё!
+                <br>
+                <div id="stamp" class="stamp">Approved by Jehnny</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openBriefing() {
+            const briefing = document.getElementById("secret-briefing");
+            const stamp = document.getElementById("stamp");
+            const btn = document.getElementById("decrypt-btn");
+
+            // scrollHeight ensures the smooth sliding animation works
+            if (!briefing.style.maxHeight || briefing.style.maxHeight === "0px") {
+                briefing.style.maxHeight = briefing.scrollHeight + "px";
+                btn.innerText = "CLOSE BRIEFING";
+                setTimeout(() => {
+                    stamp.style.opacity = "1";
+                }, 500);
+            } else {
+                briefing.style.maxHeight = "0px";
+                btn.innerText = "DECRYPT MESSAGE";
+                stamp.style.opacity = "0";
+            }
+        }
+
+        document.getElementById('hero-input').addEventListener('input', function (e) {
+            const missionText = document.getElementById('mission-text');
+            const decryptBtn = document.getElementById('decrypt-btn');
+            const val = e.target.value.trim().toLowerCase();
+
+            if (val === 'hero') {
+                missionText.style.visibility = 'visible';
+                missionText.style.opacity = '1'; // Added for smoother transition
+                missionText.style.color = 'var(--heart-red)';
+                e.target.style.borderColor = 'var(--army-gold)';
+
+                // Trigger the button appearance
+                decryptBtn.classList.add('visible');
+            } else {
+                // Keep hidden if the code is wrong
+                missionText.style.visibility = 'hidden';
+                decryptBtn.classList.remove('visible');
+            }
+        });
+    </script>
+
+</body>
+
+</html>
